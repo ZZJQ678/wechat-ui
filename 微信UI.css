@@ -12830,6 +12830,8 @@ margin: 4px 0;
 [data-icon="qrcode"] { background-image: url('https://cg-img.pornai.fun/account/919de1b4-8902-4565-bd9f-a508983940d5.png'); background-size: cover; background-position: center; }
 
 /* 其他 */
-[data-icon="TXXW"] { background-image: url('https://cg-img.pornai.fun/account/6dad426b-d152-43d6-9737-06f5ec4c1adc.png'); background-size: cover; background-position: center; }
+div[data-avatar-id="TXXW"] {
+background-image: url('https://cg-img.pornai.fun/account/6dad426b-d152-43d6-9737-06f5ec4c1adc.png') !important;
+}
 
 
