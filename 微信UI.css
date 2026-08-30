@@ -12306,8 +12306,7 @@ margin: 4px 0;
 }
 .wx-shell {
   width: 100%;
-  max-height: min(920px, 92vh);  /* 高度随内容，最多 920px */
-  min-height: 420px;             /* 内容少时也别缩成纸片 */
+  max-height: 1200px;            /* 高度随内容，最多 1200px（固定值，不依赖视口） */
   background: #fff;
   display: flex; flex-direction: column;
   position: relative; overflow: hidden;
@@ -12486,8 +12485,7 @@ margin: 4px 0;
 }
 .wx-shell {
   width: 100%;
-  max-height: min(920px, 92vh);  /* 高度随内容，最多 920px */
-  min-height: 420px;             /* 内容少时也别缩成纸片 */
+  max-height: 1200px;            /* 高度随内容，最多 1200px（固定值，不依赖视口） */
   background: #fff;
   display: flex; flex-direction: column;
   position: relative; overflow: hidden;
@@ -12669,8 +12667,7 @@ margin: 4px 0;
 }
 .wx-shell {
   width: 100%;
-  max-height: min(920px, 92vh);  /* 高度随内容，最多 920px */
-  min-height: 420px;             /* 内容少时也别缩成纸片 */
+  max-height: 1200px;            /* 高度随内容，最多 1200px（固定值，不依赖视口） */
   background: #fff;
   display: flex; flex-direction: column;
   position: relative; overflow: hidden;
@@ -12842,8 +12839,11 @@ background-image: url('https://cg-img.pornai.fun/account/6dad426b-d152-43d6-9737
 
 /* ============================================================
    修复：UI 整体向下拉长 / 撑满整屏
-   1) .wx-shell 不再固定 100vh 一屏高，改为随内容自适应（max-height）
-   2) flex 子项 min-height:0，让滚动发生在内部而不是把外壳撑高
+   1) .wx-shell 不再固定 100vh 一屏高，改为内容自适应
+   2) 注意 max-height 必须用固定像素值，不能用 vh/vw：
+      平台把输出渲染在会动态调高的 iframe 里，vh = iframe 当前视口高度，
+      用 vh 会形成"iframe 变高 -> vh 变大 -> 内容更高 -> iframe 更高"死循环
+   3) flex 子项 min-height:0，让滚动发生在内部而不是把外壳撑高
    ============================================================ */
 .wx-pages,
 .wx-page,
